@@ -8,14 +8,14 @@ Setup is based on [dunglas/symfony-docker](https://github.com/dunglas/symfony-do
 
 | Image                           | Tag              | FrankenPHP | PHP    |
 |:--------------------------------|:-----------------|:-----------|:-------|
-| ghcr.io/requirecloud/frankenphp | 1.14.0-php8.4    | 1.14.0     | 8.4.28 |
-| ghcr.io/requirecloud/frankenphp | 1.14.0-php8.4.28 | 1.14.0     | 8.4.28 |
-| ghcr.io/requirecloud/frankenphp | 1.14.0-php8.5    | 1.14.0     | 8.5.13 |
-| ghcr.io/requirecloud/frankenphp | 1.14.0-php8.5.13 | 1.14.0     | 8.5.13 |
-| ghcr.io/requirecloud/frankenphp | 1.14.0-php8      | 1.14.0     | 8.6.0  |
-| ghcr.io/requirecloud/frankenphp | 1.14.0-php8.6    | 1.14.0     | 8.6.0  |
-| ghcr.io/requirecloud/frankenphp | 1.14.0-php8.6.0  | 1.14.0     | 8.6.0  |
-| ghcr.io/requirecloud/frankenphp | latest           | 1.14.0     | 8.6.0  |
+| ghcr.io/requirecloud/frankenphp | 1.14.1-php8.4    | 1.14.1     | 8.4.28 |
+| ghcr.io/requirecloud/frankenphp | 1.14.1-php8.4.28 | 1.14.1     | 8.4.28 |
+| ghcr.io/requirecloud/frankenphp | 1.14.1-php8.5    | 1.14.1     | 8.5.13 |
+| ghcr.io/requirecloud/frankenphp | 1.14.1-php8.5.13 | 1.14.1     | 8.5.13 |
+| ghcr.io/requirecloud/frankenphp | 1.14.1-php8      | 1.14.1     | 8.6.0  |
+| ghcr.io/requirecloud/frankenphp | 1.14.1-php8.6    | 1.14.1     | 8.6.0  |
+| ghcr.io/requirecloud/frankenphp | 1.14.1-php8.6.0  | 1.14.1     | 8.6.0  |
+| ghcr.io/requirecloud/frankenphp | latest           | 1.14.1     | 8.6.0  |
 
 All tags are released with `linux/amd64` and `linux/arm64` architecture.
 
@@ -26,14 +26,14 @@ need preinstalled. There is no PHP 8.6 variant yet, as `apcu` and `redis` have n
 
 | Image                                  | Tag              | FrankenPHP | PHP    |
 |:---------------------------------------|:-----------------|:-----------|:-------|
-| ghcr.io/requirecloud/frankenphp-drupal | 1.14.0-php8.4    | 1.14.0     | 8.4.28 |
-| ghcr.io/requirecloud/frankenphp-drupal | 1.14.0-php8.4.28 | 1.14.0     | 8.4.28 |
-| ghcr.io/requirecloud/frankenphp-drupal | 1.14.0-php8      | 1.14.0     | 8.5.13 |
-| ghcr.io/requirecloud/frankenphp-drupal | 1.14.0-php8.5    | 1.14.0     | 8.5.13 |
-| ghcr.io/requirecloud/frankenphp-drupal | 1.14.0-php8.5.13 | 1.14.0     | 8.5.13 |
-| ghcr.io/requirecloud/frankenphp-drupal | latest           | 1.14.0     | 8.5.13 |
+| ghcr.io/requirecloud/frankenphp-drupal | 1.14.1-php8.4    | 1.14.1     | 8.4.28 |
+| ghcr.io/requirecloud/frankenphp-drupal | 1.14.1-php8.4.28 | 1.14.1     | 8.4.28 |
+| ghcr.io/requirecloud/frankenphp-drupal | 1.14.1-php8      | 1.14.1     | 8.5.13 |
+| ghcr.io/requirecloud/frankenphp-drupal | 1.14.1-php8.5    | 1.14.1     | 8.5.13 |
+| ghcr.io/requirecloud/frankenphp-drupal | 1.14.1-php8.5.13 | 1.14.1     | 8.5.13 |
+| ghcr.io/requirecloud/frankenphp-drupal | latest           | 1.14.1     | 8.5.13 |
 
-Every tag also has a `-dev` variant (e.g. `1.14.0-php8.5.13-dev`, `latest-dev`) for local development.
+Every tag also has a `-dev` variant (e.g. `1.14.1-php8.5.13-dev`, `latest-dev`) for local development.
 
 In addition to the base image it has:
 
@@ -53,9 +53,9 @@ The `-dev` variant adds `xdebug` (off by default, set `XDEBUG_MODE`), `php.ini-d
 and runs FrankenPHP with `--watch`.
 
 ```Dockerfile
-FROM ghcr.io/requirecloud/frankenphp-drupal:1.14.0-php8.5-dev AS frankenphp_dev
+FROM ghcr.io/requirecloud/frankenphp-drupal:1.14.1-php8.5-dev AS frankenphp_dev
 
-FROM ghcr.io/requirecloud/frankenphp-drupal:1.14.0-php8.5 AS frankenphp_prod
+FROM ghcr.io/requirecloud/frankenphp-drupal:1.14.1-php8.5 AS frankenphp_prod
 
 COPY --link composer.* ./
 RUN composer install --no-cache --prefer-dist --no-dev --no-autoloader --no-scripts --no-progress
@@ -86,7 +86,7 @@ In your `Dockerfile` it could be used e.g. like this:
 ```Dockerfile
 #syntax=docker/dockerfile:1
 
-FROM ghcr.io/requirecloud/frankenphp:1.14.0-php8.6 AS frankenphp_base
+FROM ghcr.io/requirecloud/frankenphp:1.14.1-php8.6 AS frankenphp_base
 
 # Install additional extensions
 RUN apt-get update && \
