@@ -9,17 +9,17 @@ variable "REPO_DRUPAL" {
 # Upstream dunglas/frankenphp tags, all output tags are derived from these
 variable "UPSTREAM_PHP84" {
   # renovate: datasource=docker depName=dunglas/frankenphp
-  default = "1.14.0-php8.4.28"
+  default = "1.14.1-php8.4.28"
 }
 
 variable "UPSTREAM_PHP85" {
   # renovate: datasource=docker depName=dunglas/frankenphp
-  default = "1.14.0-php8.5.13"
+  default = "1.14.1-php8.5.13"
 }
 
 variable "UPSTREAM_PHP86" {
   # renovate: datasource=docker depName=dunglas/frankenphp
-  default = "1.14.0-php8.6.0"
+  default = "1.14.1-php8.6.0"
 }
 
 # "1.12.7-php8.4.26" => "1.12.7"
